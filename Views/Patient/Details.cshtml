@@ -1,0 +1,32 @@
+﻿@model PatientManagementSolution.Models.PatientModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Patient ID:</dt>
+        <dd class="col-sm-9">@Model.patientId</dd>
+
+        <dt class="col-sm-3">Name:</dt>
+        <dd class="col-sm-9">@Model.patientName</dd>
+
+        <dt class="col-sm-3">Age:</dt>
+        <dd class="col-sm-9">@Model.patientAge</dd>
+
+        <dt class="col-sm-3">Gender:</dt>
+        <dd class="col-sm-9">@Model.patientGender</dd>
+
+        <dt class="col-sm-3">Mobile Number:</dt>
+        <dd class="col-sm-9">@Model.patientMobileNumber</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-danger">Back to List</a>
+</div>

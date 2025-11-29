@@ -58,5 +58,10 @@ namespace PatientManagementSolution.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<PatientModel?> GetPatientByIntId(int id)
+        {
+            return await _context.Patients.FindAsync(id);
+        }
     }
 }

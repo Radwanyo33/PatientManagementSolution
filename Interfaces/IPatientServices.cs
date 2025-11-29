@@ -9,5 +9,6 @@ namespace PatientManagementSolution.Interfaces
         Task<PatientModel> AddPatient(PatientModel patient);
         Task<PatientModel?> UpdatePatient(int id, PatientModel patient);
         Task<bool> DeletePatient(int id);
+        Task<PatientModel?> GetPatientByIntId(int id);
     }
 }

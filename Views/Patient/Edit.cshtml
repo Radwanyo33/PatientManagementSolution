@@ -1,0 +1,66 @@
+﻿@model PatientManagementSolution.Models.PatientModel
+
+@{
+    ViewData["Title"] = "Edit Patient";
+}
+
+<h2>Edit Patient</h2>
+@if(TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+<hr />
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="patientId" class="control-label">Patient ID</label>
+        <input asp-for="patientId" class="form-control" />
+        <span asp-validation-for="patientId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="patientName" class="control-label">Patient Name</label>
+        <input asp-for="patientName" class="form-control" />
+        <span asp-validation-for="patientName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="patientAge" class="control-label">Age</label>
+        <input asp-for="patientAge" class="form-control" />
+        <span asp-validation-for="patientAge" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="patientGender" class="control-label">Gender</label>
+        <select asp-for="patientGender" class="form-control">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <span asp-validation-for="patientGender" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="patientMobileNumber" class="control-label">Mobile Number</label>
+        <input asp-for="patientMobileNumber" class="form-control" />
+        <span asp-validation-for="patientMobileNumber" class="text-danger"></span>
+    </div>
+    <br>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Update Patient</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+<br>
+<div>
+    <a asp-action="Index" class="btn btn-danger">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

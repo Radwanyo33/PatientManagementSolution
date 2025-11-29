@@ -1,0 +1,43 @@
+﻿@model PatientManagementSolution.Models.PatientModel
+
+@{
+    ViewData["Title"] = "Delete Patient";
+}
+
+<h2>Delete Patient</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<h3>Are you sure you want to delete this patient?</h3>
+<div>
+    <h4>Patient Details</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Patient ID:</dt>
+        <dd class="col-sm-9">@Model.patientId</dd>
+
+        <dt class="col-sm-3">Name:</dt>
+        <dd class="col-sm-9">@Model.patientName</dd>
+
+        <dt class="col-sm-3">Age:</dt>
+        <dd class="col-sm-9">@Model.patientAge</dd>
+
+        <dt class="col-sm-3">Gender:</dt>
+        <dd class="col-sm-9">@Model.patientGender</dd>
+
+        <dt class="col-sm-3">Mobile Number:</dt>
+        <dd class="col-sm-9">@Model.patientMobileNumber</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

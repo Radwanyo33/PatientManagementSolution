@@ -1,0 +1,48 @@
+﻿@model List<PatientManagementSolution.Models.PatientModel>
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1>List of All Registered Patients</h1>
+
+@if(TempData["SuccessMessage"] != null){
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Register New Patient</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Mobile Number</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var patient in Model)
+        {
+            <tr>
+                <td>@patient.patientId</td>
+                <td>@patient.patientName</td>
+                <td>@patient.patientAge</td>
+                <td>@patient.patientGender</td>
+                <td>@patient.patientMobileNumber</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@patient.patientId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
